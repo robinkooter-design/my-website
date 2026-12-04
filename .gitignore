@@ -1,2 +1,5 @@
 .DS_Store
 images/originals/
+_cities-setup/
+.claude/
+CLAUDE.md

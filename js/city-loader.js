@@ -2,7 +2,7 @@
    MAD MADRID ARTES DIGITALES — hidden city versions
    A city folder only holds tiny loader pages and its own city.js.
    This script fetches the matching NORMAL page, shows it, and
-   adds the city's own items (e.g. "Barcelona Materials").
+   adds the city's own items (e.g. "Malaga Materials").
    So every change on the main site appears in every city at once.
    ========================================================== */
 
