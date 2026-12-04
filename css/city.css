@@ -1,0 +1,139 @@
+/* ==========================================================
+   MAD MADRID ARTES DIGITALES — hidden city versions only
+   Loaded by js/city-loader.js on /barcelona (and other cities).
+   The main site never loads this file.
+   ========================================================== */
+
+/* the clickable "Barcelona Materials" folder on a show page */
+.city-materials { cursor: pointer; }
+.city-materials .cf-title {
+  font-family: "Cormorant Garamond", Garamond, "Times New Roman", serif;
+  font-size: clamp(2rem, 3.4vw, 2.6rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.05em;
+}
+.city-materials .cf-sub { margin-top: 10px; }
+.city-materials .cf-polaroid { padding: 9px 9px 0; }
+.city-materials .cf-caption {
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  padding: 11px 2px 12px;
+}
+
+/* the clear "Click here" button on the folder */
+.cf-click {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f3ead6;
+  background: #1d1812;
+  border-radius: 3px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
+  transition: background 0.2s ease;
+}
+a.file-folder:hover .cf-click,
+a.file-folder:focus-visible .cf-click { background: #4a3a28; }
+
+/* the smaller "Uploads" folder next to the panels */
+.city-upload { margin-bottom: 8px; }
+.city-upload .cf-title {
+  font-family: "Cormorant Garamond", Garamond, "Times New Roman", serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+/* ---------- code lock: the "Enter the code" box ---------- */
+.code-lock {
+  width: min(420px, calc(100vw - 32px));
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: #f3ead6 var(--grain-light);
+  color: #1d1812;
+  box-shadow: 0 2px 4px rgba(70, 50, 20, 0.12), 0 24px 60px rgba(30, 20, 10, 0.35);
+}
+.code-lock::backdrop { background: rgba(29, 24, 18, 0.55); }
+.cl-form { position: relative; display: grid; gap: 12px; padding: 34px 30px 30px; }
+.cl-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: none;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: #6d6050;
+  cursor: pointer;
+}
+.cl-close:hover { color: #1d1812; }
+.cl-kicker, .cl-help, .cl-error, .cl-input, .cl-open, .cl-go { font-family: var(--mono); }
+.cl-kicker {
+  margin: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6d6050;
+}
+.code-lock h2 {
+  margin: 0;
+  font-family: "Cormorant Garamond", Garamond, "Times New Roman", serif;
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.cl-help { margin: 0 0 4px; font-size: 0.8rem; line-height: 1.5; color: #3a3329; }
+.cl-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  color: #1d1812;
+  background: #fdfcf8;
+  border: 1.5px solid #cbbd9f;
+  border-radius: 3px;
+}
+.cl-input:focus { outline: none; border-color: #1d1812; }
+.cl-error { min-height: 1.2em; margin: 0; font-size: 0.76rem; color: #9b2c22; }
+.cl-error:empty { min-height: 0; }
+.cl-open, .cl-go {
+  display: block;
+  padding: 12px 18px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+  text-decoration: none;
+  color: #f3ead6;
+  background: #1d1812;
+  border: 0;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.cl-open:hover, .cl-go:hover { background: #4a3a28; }
+.cl-open:disabled { opacity: 0.7; cursor: wait; }
+.cl-go { background: #2f5d3a; }
+.code-lock [hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .city-materials, .city-upload { transition: none; }
+  a.file-folder:hover, a.file-folder:focus-visible { transform: none; }
+}
+
+/* phones: everything stacked, button full width */
+@media (max-width: 800px) {
+  .cf-click { justify-self: stretch; justify-content: center; }
+  .city-upload .cf-front { text-align: center; }
+}

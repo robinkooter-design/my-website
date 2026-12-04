@@ -81,46 +81,64 @@ Good to know:
   Ticks are saved in each visitor's own browser. Other visitors do not see them,
   and clearing the browser data resets them.
 
-HIDDEN CITY VERSIONS (none at the moment)
-  Each city gets its own secret folder, e.g. malaga-k3v9q2x7td/.
+HIDDEN CITY VERSIONS (now: /barcelona.lor)
+  Each city has its own folder next to index.html, e.g. barcelona.lor/.
   It holds NO copy of the website: its pages show the normal pages of the
-  main site and only add that city's own items (like "Malaga Materials").
+  main site and only add that city's own items (like "Barcelona Materials").
   So when you change the main site, every city shows the change at once.
-  Only people with the link can find a city, and search engines are told
-  not to list it ("noindex"). The normal website never mentions the cities.
+  The normal website never mentions the cities, and search engines are
+  told not to list them ("noindex"). Note: this hides a city, it does not
+  lock it. Anyone who has (or guesses) the address can open it, and once
+  published, the links are visible on GitHub because the repository is public.
 
-  The city list and the secret links are in _cities-setup/cities.json.
-  NEVER upload the _cities-setup folder: it contains the secret links.
+  THE LINKS FILE:  barcelona.lor/links.js  (the only file you edit)
+  For every show there are two lines:
+      materials: ""   -> the show's folder becomes a clickable
+                         "Barcelona Materials" folder opening this link.
+      upload: ""      -> adds an extra "Barcelona Uploads" folder.
+  Paste a OneDrive/SharePoint link BETWEEN THE QUOTES and save.
+  Leave "" to change nothing on that show page.
+  Keep the quotes and the comma at the end of the line.
 
-  To add a city (e.g. Malaga), add a block to the list in cities.json:
-      {
-        "name": "Malaga",
-        "materials": [
-          { "show": "odyssey", "link": "https://...sharepoint link..." }
-        ]
-      }
-  Put a comma between city blocks. Leave out "folder": a random secret
-  folder name is made for you. Then open Terminal and run:
-      python3 ~/Documents/my-website/_cities-setup/build_cities.py
-  It prints the secret address of every city.
-  Run it only after changing cities.json (not after changing normal pages).
+  LOCK A LINK WITH A CODE (recommended, because the website is public)
+  1. Double-click _cities-setup/lock-link.html (opens in your browser,
+     works offline, nothing is sent anywhere).
+  2. Paste the link, choose a code (or click "Suggest one"), click
+     "Lock the link" and then "Copy".
+  3. In links.js, replace the normal link with the copied text. It starts
+     with lock:  ->  materials: "lock:x9Fq2LmZ...",
+  Visitors then see "Enter the code" when they click the folder. With the
+  right code the folder opens; capitals don't matter. The code is stored
+  NOWHERE, so write it down. Use one code for all links of a city: after
+  typing it once, the other locked folders of that city open directly.
+  Forgot the code? Lock the link again with a new code.
 
-  "show" can be: tutankhamun, pompeii, titanic, cleopatra, odyssey.
-  A city can have more materials folders (one per show).
+  PHOTO IN THE FOLDER
+  Put a photo named after the show in the city's photos folder, e.g.
+      barcelona.lor/photos/odyssey.jpg
+  Until then the show's own photo is shown.
 
-  Placeholder photo of a materials folder:
-      images/<city>-<show>-materials.jpg   e.g. images/malaga-odyssey-materials.jpg
+  ADD ANOTHER CITY (e.g. Malaga): open Terminal and run
+      python3 ~/Documents/my-website/_cities-setup/cities.py malaga
+  This makes malaga/ with an empty links.js. Then paste its links there.
 
-  Never change a city's "folder" name: that would break its shared link.
+  ADDED A NEW PAGE TO THE MAIN SITE (e.g. a 6th show)? Run the same
+  command without a city name, so every city gets that page too:
+      python3 ~/Documents/my-website/_cities-setup/cities.py
+
+  Never rename a city folder: that would break its shared link.
   Ticks in a city version are saved separately from the normal website.
 
   City versions only work on a web server (published, or a local preview),
   not by double-clicking the file. Local preview: open Terminal, run
       cd ~/Documents/my-website && python3 -m http.server 8000
   and open http://localhost:8000/ (main) or
-  http://localhost:8000/<secret folder>/ (a city). Ctrl+C stops it.
+  http://localhost:8000/barcelona.lor/ (Barcelona). Ctrl+C stops it.
 
 To publish:
-  Upload the whole folder (all files above, including css, js, images and
-  the city folders) to any static host, e.g. Netlify Drop, GitHub Pages or
-  your web host. Do NOT upload _cities-setup or images/originals.
+  The site is published with GitHub Pages from the repository
+  robinkooter-design/my-website. In GitHub Desktop: write a short summary,
+  click "Commit to main", then "Push origin". About a minute later it is
+  live at https://robinkooter-design.github.io/my-website/
+  _cities-setup, images/originals, .claude and CLAUDE.md are never uploaded
+  (they are listed in .gitignore).
